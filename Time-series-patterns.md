@@ -9,7 +9,8 @@ A **non-stationary** time series, by contrast, has statistical properties that c
 - **Seasonality** — regular, repeating patterns tied to calendar periods
 - **Random walk** — successive values that drift unpredictably from the previous value
 
-A **stochastic** process is one whose future values are inherently random. While we cannot predict the exact outcome, we can describe the probability of different outcomes.
+A **stochastic** process is one whose future values are inherently random. While we cannot predict the exact outcome, we can describe the probability of different outcomes.  
+Stochastic is not chaos!  
 
 ### Examples
 - **Financial markets** — stock prices often follow a stochastic process; future prices cannot be determined exactly, but their statistical behaviour can be modelled.
