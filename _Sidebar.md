@@ -7,10 +7,7 @@
 * Welcome page
 
 ### Resources
-
-* Books
-* Links
-* Tutorials
+* [Resources](https://github.com/francescaconselvan/time_series_forecasting/wiki/Resources)
 
 ### Compendium of statistics
 * Descriptive statistics
