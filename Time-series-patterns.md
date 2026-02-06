@@ -1,57 +1,61 @@
-# STATIONARITY and NON-STATIONARITY
+# Stationarity and Non-Stationarity
 
 ## Definitions
 
-**STATIONARY**: Statistical components (mean, variance) are CONSTANT
+A **stationary** time series has statistical properties — such as mean, variance, and standard deviation — that remain constant over time.
 
-**NON-STATIONARY**: Statistical components are NOT constant
-- Trend
-- Seasonality
-- Random Walk
+A **non-stationary** time series, by contrast, has statistical properties that change over time. Common sources of non-stationarity include:
+- **Trend** — a long-term increase or decrease in the data
+- **Seasonality** — regular, repeating patterns tied to calendar periods
+- **Random walk** — successive values that drift unpredictably from the previous value
 
-**STOCHASTIC**: Variable changes randomly - we cannot predict what is going to happen, but we can predict its probability
+A **stochastic** process is one whose future values are inherently random. While we cannot predict the exact outcome, we can describe the probability of different outcomes.
 
 ### Examples
-- **Financial market** - stock price can be random
-- **Queue theory** - people queuing at the counter can vary by the number of people coming to the supermarket
+- **Financial markets** — stock prices often follow a stochastic process; future prices cannot be determined exactly, but their statistical behaviour can be modelled.
+- **Queueing theory** — the number of people waiting at a counter fluctuates randomly depending on arrival rates.
 
 ---
 
-## HOW TO ASSESS STATIONARITY - UNIT ROOT TEST (ρ) ADF (see below)
+## Assessing Stationarity — Unit Root Tests
 
-**H0 = null hypothesis** - data are NOT stationary  
-**H1 = alternative hypothesis** - data are stationary
+The standard approach to testing for stationarity is the **unit root test**. It is framed as a hypothesis test:
 
-### Outcome: Reject or accept H0
-- p > 0.05 → accept H0
-- p ≤ 0.05 → accept H1
+- **H₀ (null hypothesis)** — the data are non-stationary (a unit root is present)
+- **H₁ (alternative hypothesis)** — the data are stationary (no unit root)
 
----
-
-## TYPES of STATIONARY TESTS:
-
-1. **AUGMENTED DICKEY-FULLER TEST (ADF)** - used to test stationarity; if time series needs to be differenced
-
-2. **KWIATKOWSKI-PHILIPPS-SCHMIDT-SHINS TEST (KPSS)** - tests if time series is already stationary
+### Decision rule
+- If **p > 0.05** → fail to reject H₀ (evidence is insufficient to conclude stationarity)
+- If **p ≤ 0.05** → reject H₀ in favour of H₁ (the data are likely stationary)
 
 ---
 
-# HOW TO MAKE DATA STATIONARY?
+## Types of Stationarity Tests
 
-## 1) LOG
-→ makes the variance constant
+1. **Augmented Dickey-Fuller (ADF) test** — tests whether a unit root is present. If the null hypothesis is not rejected, the series likely needs differencing to become stationary.
 
-## 2) DIFFERENCING
-→ makes the mean constant
+2. **Kwiatkowski-Phillips-Schmidt-Shin (KPSS) test** — takes the opposite approach: the null hypothesis assumes the series *is* stationary. Rejecting H₀ here indicates non-stationarity. Using ADF and KPSS together provides a more robust assessment.
 
-### FIRST DIFFERENCE
-Difference at lag 1
+---
+
+# Making Data Stationary
+
+When a time series is non-stationary, two common transformations can help:
+
+## 1) Log Transformation
+Applying a logarithm stabilises the **variance**, which is useful when fluctuations grow proportionally with the level of the series.
+
+## 2) Differencing
+Differencing removes changes in the **mean** over time, addressing trends and other shifts in level.
+
+### First Difference
+Subtract each observation from its immediate predecessor (lag 1):
 
 y'<sub>t</sub> = y<sub>t</sub> - y<sub>t-1</sub>
 
-### SEASONAL DIFFERENCE
-Difference at lag m
-
-m = previous observation but at the same season
+### Seasonal Difference
+Subtract each observation from the corresponding observation in the previous season (lag *m*):
 
 y'<sub>t</sub> = y<sub>t</sub> - y<sub>t-m</sub>
+
+Here *m* is the length of the seasonal cycle (e.g., 12 for monthly data with an annual pattern).
