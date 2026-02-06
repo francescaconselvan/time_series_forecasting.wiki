@@ -19,7 +19,7 @@
 
 ### Main concepts of time series forecasting
 
-* Stationary and non-stationary
+* [Time series patterns](https://github.com/francescaconselvan/time_series_forecasting/wiki/Time-series-patterns)
 * Seasonal decomposition
 * Autocorrelation
 * ACF and PACF
