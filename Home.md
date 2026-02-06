@@ -8,11 +8,7 @@ Welcome to the time_series_forecasting wiki! 👋
 
 ## 📚 Resources
 
-* Books
-
-* Links
-
-* Tutorials
+* [Resources](https://github.com/francescaconselvan/time_series_forecasting/wiki/Resources)
 
 ## 📚 Compendium of statistics
 
