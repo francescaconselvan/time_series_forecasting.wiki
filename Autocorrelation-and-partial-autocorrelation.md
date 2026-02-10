@@ -14,7 +14,6 @@
   - [Partial Autocorrelation Function (PACF)](#partial-autocorrelation-function-pacf)
     - [Example (clam prices, lag 3)](#example-clam-prices-lag-3)
   - [ACF vs PACF — Summary](#acf-vs-pacf--summary)
-  - [Interpreting the Correlogram](#interpreting-the-correlogram)
 
 # Autocorrelation
 
