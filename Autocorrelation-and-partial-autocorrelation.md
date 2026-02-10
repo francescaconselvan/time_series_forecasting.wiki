@@ -152,15 +152,5 @@ Here φ<sub>3</sub> is the PACF at lag 3 — the direct effect of January's pric
 
 ---
 
-## Interpreting the Correlogram
-
-How the ACF and PACF behave together helps identify the appropriate time series model:
-
-| ACF pattern | PACF pattern | Suggested model |
-|-------------|--------------|-----------------|
-| Gradual decay | Sharp cutoff after lag *p* | **AR(p)** — Autoregressive |
-| Sharp cutoff after lag *q* | Gradual decay | **MA(q)** — Moving Average |
-| Gradual decay | Gradual decay | **ARMA(p,q)** — combination of both |
-| Significant spike at seasonal lag *s* | Significant spike at seasonal lag *s* | Seasonal component present |
 
 > **Tip:** If the ACF decays very slowly (or doesn't decay), the series is likely non-stationary and should be differenced before modelling.
