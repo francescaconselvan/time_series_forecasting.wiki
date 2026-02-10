@@ -19,7 +19,7 @@
   macrodata - US macroeconomic data  
   elnino - Sea surface temperature data
 
-- **R** 
+- **R**   
   Python doesn't have as extensive built-in time series datasets, it also possible to access **R datasets** directly  
   *from statsmodels.datasets import get_rdataset*  
 
