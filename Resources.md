@@ -7,6 +7,7 @@
   Practical guide on most common data engineering and analysis challenges in time series, using both traditional statistical and modern machine learning techniques. 
   Well-rounded introduction to time series in both R and Python.   
 - Nield - *Essential Math for Data Science* (O'Reilly, 2022)
+- Rice - *Mathematical statistics and data analysis* (Cengage, 2006)
 
 ### Datasets
 accessing datasets in **Python**:   
