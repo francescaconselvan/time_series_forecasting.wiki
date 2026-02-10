@@ -10,7 +10,7 @@
 - Rice - *Mathematical statistics and data analysis* (Cengage, 2006)
 
 ### Datasets
-accessing datasets in **Python**:   
+- **Python**:   
   *import statsmodels.api as sm*   
   Common time series datasets in statsmodels:  
   sunspots - Monthly sunspot data  
@@ -19,10 +19,11 @@ accessing datasets in **Python**:
   macrodata - US macroeconomic data  
   elnino - Sea surface temperature data
 
+- **R** 
   Python doesn't have as extensive built-in time series datasets, it also possible to access **R datasets** directly  
   *from statsmodels.datasets import get_rdataset*  
 
-  Directly from **websites**:  
+ - Directly from **websites**:  
   - [UCI Machine Learning Repository](https://archive.ics.uci.edu/) - Time series datasets
   - [NOAA NAtional Centers for Enviromental Information](https://perma.cc/EA5R-TP5L) - US timeseries data related to temperature and precipitation
 
