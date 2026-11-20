@@ -4,30 +4,8 @@
 
 **Definition:** regression analysis describes **how the average value of $y$ differs for different values of $x$**.
 
-- $y$ — the **dependent** variable (outcome, target): what we want to explain or predict
-- $x$ — the **explanatory** variable (predictor, regressor, feature)
-
-### Key concepts
-
-**1. Regression is about a conditional expectation, $E(y \mid x)$.**
-$E(y \mid x)$ is the **expected (average) value** of $y$ among observations with a given value of $x$. It is a *conditional expectation*, not a conditional probability: it gives an average value of $y$, not the probability of an event.
-
-**2. Regression is a model for the conditional mean.**
-
-$$y^E = E(y \mid x) = f(x)$$
-
-$y^E$ ("expected $y$") is the value of $y$ we expect for a given $x$. Regression analysis estimates the function $f$ from the data. Linear regression (section 2) is the special case where $f$ is a straight line.
-
-**3. Regression describes the pattern of association between $y$ and $x$.**
-It shows the **direction** (does $y$ tend to be higher or lower when $x$ is higher?), the **shape** (linear or not) and the **size** of the difference in $y$. It is related to correlation, but not the same:
-
-| | Correlation | Regression |
-|---|---|---|
-| Symmetric? | Yes: $r(x, y) = r(y, x)$ | No: regressing $y$ on $x$ ≠ regressing $x$ on $y$ |
-| Tells you | How **strong** the linear association is (−1 to +1) | **How much** $y$ differs, on average, with $x$ (in the units of $y$) |
-
-> **NB — correlation (and regression) is not causation.**
-> Ice-cream sales and shark attacks are positively correlated: both increase in summer. A regression of shark attacks on ice-cream sales would show a positive slope, yet banning ice cream would not save a single swimmer. A third variable — hot weather, which brings more people to the beach and to the ice-cream stand — drives both. Such a variable is called a **confounder**.
+- $y$ is the **dependent** variable (outcome, target): what we want to explain or predict
+- $x$ is the **explanatory** variable (predictor, regressor, feature)
 
 ### History of regression
 
@@ -38,17 +16,44 @@ The term was introduced by the English scientist **Francis Galton** at the end o
 
 Galton called this "regression towards mediocrity" — today **regression to the mean** — and the name *regression* stuck to the whole method.
 
-Regression to the mean is a purely statistical phenomenon: it appears whenever two measurements are imperfectly correlated ($|r| < 1$). In time series, an exceptionally high day is usually followed by a less extreme one — without any force "pulling it back".
+Galton, F. (1886). Regression towards mediocrity in hereditary stature. *Journal of the Anthropological Institute*, 15, 246–263.
 
-**Resources:** Békés & Kézdi ch. 7; Galton, F. (1886). Regression towards mediocrity in hereditary stature. *Journal of the Anthropological Institute*, 15, 246–263.
+### Key concepts
+
+1. **Regression is about a conditional expectation, $E(y \mid x)$.**  
+   $E(y \mid x)$ is the **expected (average) value** of $y$ among observations with a given value of $x$. It is a *conditional expectation*, not a conditional probability: it gives an average value of $y$, not the probability of an event.
+
+2. **Regression is a model for the conditional mean.**
+
+   $$y^E = E(y \mid x) = f(x)$$
+
+   $y^E$ ("expected $y$") is the value of $y$ we expect for a given $x$. Regression analysis estimates the function $f$ from the data. Linear regression (section 2) is the special case where $f$ is a straight line.
+
+3. **Regression describes the pattern of association between $y$ and $x$.**  
+   It shows the **direction** (does $y$ tend to be higher or lower when $x$ is higher?), the **shape** (linear or not) and the **size** of the difference in $y$. It is related to correlation, but not the same:
+
+   | | Correlation | Regression |
+   |---|---|---|
+   | Symmetric? | Yes: $r(x, y) = r(y, x)$ | No: regressing $y$ on $x$ ≠ regressing $x$ on $y$ |
+   | Tells you | How **strong** the linear association is (−1 to +1) | **How much** $y$ differs, on average, with $x$ (in the units of $y$) |
+
+> **NB — correlation (and regression) is not causation.**
+> Ice-cream sales and shark attacks are positively correlated: both increase in summer. A regression of shark attacks on ice-cream sales would show a positive slope, yet banning ice cream would not save a single swimmer. A third variable — hot weather, which brings more people to the beach and to the ice-cream stand — drives both. Such a variable is called a **confounder**.
+
+
 
 ---
 
 ## 2. Linear regression
+Linear regression estimates how much a dependent variable changes in relation to one or more dependent variables. 
 
-**Definition:** linear regression assumes that the conditional mean of $y$ is a **straight line** in $x$.
+Examples:   
+- is the height associated with the weigth of a person?
+- is the heigth associated with the weigth, the sex and the diet of a person?
 
-**Formula (line equation)**
+-----------
+
+
 
 $$\hat{y} = a + b\,x$$
 
@@ -57,6 +62,8 @@ $$\hat{y} = a + b\,x$$
 - $b$ — **slope**: $y$ is on average $b$ units higher for observations with one unit higher $x$
 
 (Some textbooks write $y = bx + a$, or $y^E = \alpha + \beta x$ as in Békés & Kézdi: same line, different notation.)
+
+![Line equation: intercept and slope](images/line-equation.png)
 
 ### Main ideas
 
@@ -78,6 +85,8 @@ $$e_i = y_i - \hat{y}_i = y_i - (a + b\,x_i)$$
 
 $$\text{SSR}(a, b) = \sum_{i=1}^{n} \big(y_i - (a + b\,x_i)\big)^2 \;\to\; \min$$
 
+![Residuals and squared residuals](images/squared-residuals.png)
+
 #### How
 
 1. **Start with a horizontal line at the mean** $\bar{y}$ (slope 0). Its sum of squared residuals is
@@ -86,7 +95,11 @@ $$\text{SSR}(a, b) = \sum_{i=1}^{n} \big(y_i - (a + b\,x_i)\big)^2 \;\to\; \min$
 
    Among all horizontal lines, the one at $\bar{y}$ has the smallest SSR.
 
+   ![Step 1: horizontal line at the mean](images/ls-step1-mean.png)
+
 2. **Rotate the line**: compute the SSR for lines with different slopes. For each observation the squared residual is $\big((a + b\,x_i) - y_i\big)^2$, where $a + b\,x_i = \hat{y}_i$ is the value of the line at $x_i$.
+
+   ![Step 2: residual of one point from a tilted line](images/ls-step2-line.png)
 
 3. **Take the minimum**: plotting the SSR against the slope gives a U-shaped curve. At its minimum the curve is flat — the **derivative is 0**. Setting the derivatives of SSR with respect to $a$ and $b$ to zero gives the solution:
 
@@ -97,6 +110,8 @@ $$\text{SSR}(a, b) = \sum_{i=1}^{n} \big(y_i - (a + b\,x_i)\big)^2 \;\to\; \min$
 ![Sum of squared residuals as a function of the slope](images/least-squares-curve.png)
 
 4. **Result**: the line $\hat{y} = a + b\,x$ with these values of $a$ and $b$.
+
+   ![Step 4: the least-squares line](images/ls-step4-result.png)
 
 #### Example — mouse weight and mouse size
 
@@ -111,8 +126,6 @@ $$\hat{y} = 0.10 + 0.78\,x$$
 
 - **Slope:** a mouse that is one unit heavier is, on average, 0.78 units larger.
 - **Intercept:** 0.10 is the predicted size of a mouse that weighs 0. It anchors the line but has no practical meaning — no mouse weighs 0, and $x = 0$ lies outside the observed data (**extrapolation**).
-
-![Residuals around the mean and around the least-squares line](images/regression-mean-vs-fit.png)
 
 ```python
 import statsmodels.api as sm
@@ -134,6 +147,8 @@ print(res.rsquared)    # 0.886
 $$R^2 = \frac{\text{SS(mean)} - \text{SS(fit)}}{\text{SS(mean)}} = 1 - \frac{\text{SS(fit)}}{\text{SS(mean)}}$$
 
 with $\text{SS(mean)} = \sum (y_i - \bar{y})^2$ and $\text{SS(fit)} = \sum (y_i - \hat{y}_i)^2$. Dividing both by $n$ turns them into variances, so equivalently $R^2 = \dfrac{\mathrm{Var(mean)} - \mathrm{Var(fit)}}{\mathrm{Var(mean)}}$.
+
+![Residuals around the mean (left) and around the least-squares line (right)](images/regression-mean-vs-fit.png)
 
 The **sum of squared residuals** around the fitted line is always smaller than or equal to the one around the mean, $\text{SS(fit)} \le \text{SS(mean)}$ (equal only if the best slope is 0), so $R^2 \ge 0$. (The plain sum of residuals is zero in both cases.)
 
