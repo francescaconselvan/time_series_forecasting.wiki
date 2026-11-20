@@ -13,6 +13,8 @@
 | Variance | $\sigma^2$ | $s^2$ |
 | Standard deviation | $\sigma$ | $s$ (or $sd$) |
 
+![Population and sample](images/descriptive-statistics/population-vs-sample.png)
+
 
 ---
 
@@ -24,13 +26,9 @@
 |---|---|
 | $\mu = \dfrac{1}{N}\displaystyle\sum_{i=1}^{N} x_i$ | $\bar{x} = \dfrac{1}{n}\displaystyle\sum_{i=1}^{n} x_i$ |
 
-**Example**
+![Mean with and without an outlier](images/descriptive-statistics/mean.png)
 
-$$\bar{x} = \frac{2 + 3 + 3 + 4 + 8}{5} = \frac{20}{5} = 4$$
 
-Without the extreme value 8, the mean would be 3: a single observation moves it by a third. Python: `x.mean()`
-
-**Resources:** Békés & Kézdi ch. 3; Nield ch. 3; Rice ch. 10.
 
 ---
 
@@ -38,9 +36,11 @@ Without the extreme value 8, the mean would be 3: a single observation moves it 
 
 **Definition:** the middle value of the **sorted** data: half of the observations lie below it, half above. It measures the **centre** and is **robust to outliers**.
 
-**Formula** (data sorted, $x_{(1)} \le \dots \le x_{(n)}$):
+**Formula**: data sorted: $x_{(1)} \le \dots \le x_{(n)}$):
 
 $$\text{median} = \begin{cases} x_{\left(\frac{n+1}{2}\right)} & n \text{ odd} \\[4pt] \dfrac{x_{\left(\frac{n}{2}\right)} + x_{\left(\frac{n}{2}+1\right)}}{2} & n \text{ even} \end{cases}$$
+
+![Median for odd and even n](images/descriptive-statistics/median.png)
 
 
 ---
@@ -51,16 +51,22 @@ $$\text{median} = \begin{cases} x_{\left(\frac{n+1}{2}\right)} & n \text{ odd} \
 
 **Formula:** $\text{mode} = \arg\max_{v} \; \text{count}(x_i = v)$
 
+![Mode for discrete and continuous data](images/descriptive-statistics/mode.png)
+
 
 ---
 
 ## Variance
 
-**Definition:** the average squared distance of the observations from the mean. It measures the **spread** of the data. Because the deviations are squared, it is expressed in squared units (e.g. kWh²), which makes it hard to interpret directly.
+**Definition:** the average squared distance of the observations from the mean.  
+
+It measures the **spread** of the data. 
 
 | Population | Sample |
 |---|---|
 | $\sigma^2 = \dfrac{\sum_{i=1}^{N} (x_i - \mu)^2}{N}$ | $s^2 = \dfrac{\sum_{i=1}^{n} (x_i - \bar{x})^2}{n - 1}$ |
+
+![Variance](images/descriptive-statistics/variance.png)
 
 ### Why $n - 1$ (Bessel's correction)
 
@@ -74,11 +80,15 @@ Another way to see it: once $\bar{x}$ is known, only $n - 1$ deviations are free
 
 ## Standard deviation
 
-**Definition:** the square root of the variance. It measures the **typical distance of the observations from the mean**, in the same units as the data (e.g. kWh), so it is easier to interpret than the variance.
+**Definition:** the square root of the variance.  
+
+It measures the **typical distance of the observations from the mean**
 
 | Population | Sample |
 |---|---|
 | $\sigma = \sqrt{\dfrac{\sum_{i=1}^{N} (x_i - \mu)^2}{N}}$ | $s = \sqrt{\dfrac{\sum_{i=1}^{n} (x_i - \bar{x})^2}{n - 1}}$ |
+
+![Standard deviation on a normal distribution](images/descriptive-statistics/standard-deviation.png)
 
 
 ---
@@ -96,9 +106,7 @@ $$\text{Range} = x_{\max} - x_{\min} \qquad\qquad IQR = Q_3 - Q_1$$
 
 **Outlier rule (box-plot whiskers):** values below $Q_1 - 1.5\,IQR$ or above $Q_3 + 1.5\,IQR$ are flagged as potential outliers.
 
-There are several conventions for computing quantiles in small samples; pandas and NumPy interpolate linearly by default (position $(n-1)p$ in the sorted data), so results can differ slightly from hand calculations in textbooks.
-
-
+![Box plot with range, quartiles and IQR](images/descriptive-statistics/range-iqr.png)
 
 ---
 
@@ -113,11 +121,8 @@ There are several conventions for computing quantiles in small samples; pandas a
 
 $$g_1 = \frac{\frac{1}{n}\sum_{i=1}^{n}(x_i - \bar{x})^3}{\left(\frac{1}{n}\sum_{i=1}^{n}(x_i - \bar{x})^2\right)^{3/2}}$$
 
-**Example:** cubed deviations $-8, -1, -1, 0, 64$ → mean $= 54/5 = 10.8$; denominator $= 4.4^{3/2} = 9.23$ → $g_1 = 1.17$: right-skewed, driven by the reading 8.
+![Left-skewed, symmetric and right-skewed distributions](images/descriptive-statistics/skewness.png)
 
-Python: `scipy.stats.skew(x)` → 1.17. pandas `x.skew()` applies a small-sample correction and gives 1.74. With $n = 5$ the two differ a lot: shape measures need large samples to be reliable.
-
-**Resources:** Békés & Kézdi ch. 3; Rice ch. 10.
 
 ---
 
@@ -131,11 +136,8 @@ Python: `scipy.stats.skew(x)` → 1.17. pandas `x.skew()` applies a small-sample
 
 $$g_2 = \frac{\frac{1}{n}\sum_{i=1}^{n}(x_i - \bar{x})^4}{\left(\frac{1}{n}\sum_{i=1}^{n}(x_i - \bar{x})^2\right)^{2}} - 3$$
 
-**Example:** fourth-power deviations $16, 1, 1, 0, 256$ → mean $= 274/5 = 54.8$; denominator $= 4.4^2 = 19.36$ → $g_2 = 2.83 - 3 = -0.17$.
+![Heavy-tailed, normal and light-tailed distributions](images/descriptive-statistics/kurtosis.png)
 
-> ⚠️ Both `scipy.stats.kurtosis(x)` and pandas `x.kurt()` return **excess** kurtosis (normal = 0), not kurtosis (normal = 3). pandas also applies a small-sample correction: here it returns 3.32 instead of −0.17. With $n = 5$, do not interpret kurtosis at all.
-
-**Resources:** Rice ch. 10.
 
 ---
 
@@ -149,6 +151,7 @@ $$g_2 = \frac{\frac{1}{n}\sum_{i=1}^{n}(x_i - \bar{x})^4}{\left(\frac{1}{n}\sum_
 |---|---|
 | $\sigma_{xy} = \dfrac{\sum_{i=1}^{N}(x_i - \mu_x)(y_i - \mu_y)}{N}$ | $s_{xy} = \dfrac{\sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})}{n - 1}$ |
 
+![Positive and negative covariance](images/descriptive-statistics/covariance.png)
 
 
 ---
@@ -163,6 +166,8 @@ $$g_2 = \frac{\frac{1}{n}\sum_{i=1}^{n}(x_i - \bar{x})^4}{\left(\frac{1}{n}\sum_
 $$r = \frac{s_{xy}}{s_x\, s_y} = \frac{\sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum_{i=1}^{n}(x_i - \bar{x})^2}\;\sqrt{\sum_{i=1}^{n}(y_i - \bar{y})^2}}$$
 
 **Spearman's $\rho$** is Pearson's $r$ computed on the **ranks** of the data: it measures any **monotonic** relationship (not only linear) and is robust to outliers.
+
+![Pearson's r and Spearman's rho for five relationships](images/descriptive-statistics/correlation.png)
 
 
 ---

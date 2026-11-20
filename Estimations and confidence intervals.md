@@ -1,16 +1,27 @@
 # Estimations and Confidence Intervals
 
-## Standard error (of the mean)
+## Standard error
 
-**Definition:** the standard deviation of the **sample mean** $\bar{x}$ across repeated samples. It measures **how precisely $\bar{x}$ estimates $\mu$**: how much $\bar{x}$ would vary if we drew many samples of size $n$ from the same population.
+**Definition** the standard error (SE) measures **how precisely the sample mean $\bar{x}$ estimates the population mean $\mu$**. Imagine drawing many samples of size $n$ from the same population and computing $\bar{x}$ for each one: the SE is how much those means would vary from sample to sample.
 
-The standard deviation describes the spread of the **data**; the standard error describes the uncertainty of the **estimate**.
+**Standard deviation vs standard error**
 
-$$SE = \sqrt{\frac{\sigma^2}{n}} = \frac{\sigma}{\sqrt{n}}$$
+| | Standard deviation ($\sigma$, $s$) | Standard error ($SE$) |
+|---|---|---|
+| Describes | Spread of the individual **data points** around the mean | Uncertainty of the **estimate** $\bar{x}$ |
+| Changes with $n$? | No: more data gives a better estimate of it, but it does not shrink | Yes: it shrinks as $n$ grows |
 
-In practice $\sigma$ is unknown, so we replace it with the sample standard deviation:
+**Formula:** 
+
+- If the population standard deviation $\sigma$ is known:
+
+$$SE = \frac{\sigma}{\sqrt{n}}$$
+
+- In practice $\sigma$ is almost never known, so we use the standard deviation of our sample, $s$, instead:
 
 $$SE = \frac{s}{\sqrt{n}}$$
+
+**Example:** a sample of $n = 25$ observations with standard deviation $s = 10$ has $SE = 10 / \sqrt{25} = 10 / 5 = 2$. The individual data points typically lie about 10 units from the mean, but the sample mean itself is typically only about 2 units from the true mean $\mu$.
 
 **Properties**
 - The bigger the sample, the smaller the SE — but only in proportion to $\sqrt{n}$: to halve the SE you need **four times** as many observations.
