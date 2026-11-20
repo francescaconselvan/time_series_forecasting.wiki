@@ -8,6 +8,8 @@
   Well-rounded introduction to time series in both R and Python.   
 - Nield - *Essential Math for Data Science* (O'Reilly, 2022)
 - Rice - *Mathematical statistics and data analysis* (Cengage, 2006)
+- Bruce, Bruce & Gedeck - *Practical Statistics for Data Scientists: 50+ Essential Concepts Using R and Python* (O'Reilly, 2nd ed., 2020)  
+  Manual for statistics: the essential concepts for data science, with examples in both R and Python.
 
 ### Datasets
 - **Python**:   
